@@ -4,26 +4,53 @@ print("3 - Celsius para Kelvin")
 print("4 - Kelvin para Celsius")
 print("5 - Fahrenheit para Kelvin")
 print("6 - Kelvin para Fahrenheit")
+print("7 - Celsius para Rømer")
+print("8 - Rømer para Celsius")
 
-origens = {"1": "°F", "2": "°C", "3": "°C", "4": "K", "5": "°F", "6": "K"}
-destinos = {"1": "°C", "2": "°F", "3": "K", "4": "°C", "5": "K", "6": "°F"}
+# Unidade de entrada e de saída para cada opção
+origens = {
+    "1": "°F",
+    "2": "°C",
+    "3": "°C",
+    "4": "K",
+    "5": "°F",
+    "6": "K",
+    "7": "°C",
+    "8": "°Rø",
+}
+destinos = {
+    "1": "°C",
+    "2": "°F",
+    "3": "K",
+    "4": "°C",
+    "5": "K",
+    "6": "°F",
+    "7": "°Rø",
+    "8": "°C",
+}
 
-opcao = input("Digite de 1 a 6: ")
+opcao = input("Digite de 1 a 8: ")
 
 try:
+    # Se a opção não existir no dicionário, dá KeyError e vai pro except
     origem = origens[opcao]
 except KeyError:
     print("Opção inválida.")
 else:
-    valor = float(input(f"Digite a temperatura em {origem}: "))
+    # Aceita vírgula ou ponto na digitação
+    entrada = input(f"Digite a temperatura em {origem}: ").replace(",", ".")
+    valor = float(entrada)
 
+    # Cálculo de cada conversão conforme a opção escolhida
     resultados = {
-        "1": ((valor - 32) * 5) / 9,
-        "2": (valor * 9) / 5 + 32,
-        "3": valor + 273.15,
-        "4": valor - 273.15,
-        "5": ((valor - 32) * 5) / 9 + 273.15,
-        "6": ((valor - 273.15) * 9) / 5 + 32,
+        "1": ((valor - 32) * 5) / 9,           # °F -> °C
+        "2": (valor * 9) / 5 + 32,             # °C -> °F
+        "3": valor + 273.15,                   # °C -> K
+        "4": valor - 273.15,                   # K -> °C
+        "5": ((valor - 32) * 5) / 9 + 273.15,  # °F -> K
+        "6": ((valor - 273.15) * 9) / 5 + 32,  # K -> °F
+        "7": (valor * 21) / 40 + 7.5,          # °C -> °Rø
+        "8": ((valor - 7.5) * 40) / 21,        # °Rø -> °C
     }
 
     print(f"{valor:.2f} {origem} equivale a {resultados[opcao]:.2f} {destinos[opcao]}")
