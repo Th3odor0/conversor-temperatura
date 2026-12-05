@@ -6,6 +6,8 @@ print("5 - Fahrenheit para Kelvin")
 print("6 - Kelvin para Fahrenheit")
 print("7 - Celsius para Rømer")
 print("8 - Rømer para Celsius")
+print("9 - Celsius para Newton")
+print("10 - Newton para Celsius")
 
 # Unidade de entrada e de saída para cada opção
 origens = {
@@ -17,6 +19,8 @@ origens = {
     "6": "K",
     "7": "°C",
     "8": "°Rø",
+    "9": "°C",
+    "10": "°N",
 }
 destinos = {
     "1": "°C",
@@ -27,21 +31,23 @@ destinos = {
     "6": "°F",
     "7": "°Rø",
     "8": "°C",
+    "9": "°N",
+    "10": "°C",
 }
 
-opcao = input("Digite de 1 a 8: ")
+opcao = input("Digite de 1 a 10: ").strip()
 
 try:
-    # Se a opção não existir no dicionário, dá KeyError e vai pro except
+    # Se digitar algo que não existe no menu, cai no except
     origem = origens[opcao]
 except KeyError:
     print("Opção inválida.")
 else:
-    # Aceita vírgula ou ponto na digitação
+    # Aceita vírgula ou ponto na temperatura
     entrada = input(f"Digite a temperatura em {origem}: ").replace(",", ".")
     valor = float(entrada)
 
-    # Cálculo de cada conversão conforme a opção escolhida
+    # Fórmulas de conversão de cada opção
     resultados = {
         "1": ((valor - 32) * 5) / 9,           # °F -> °C
         "2": (valor * 9) / 5 + 32,             # °C -> °F
@@ -51,6 +57,8 @@ else:
         "6": ((valor - 273.15) * 9) / 5 + 32,  # K -> °F
         "7": (valor * 21) / 40 + 7.5,          # °C -> °Rø
         "8": ((valor - 7.5) * 40) / 21,        # °Rø -> °C
+        "9": valor * 0.33,                     # °C -> °N
+        "10": valor * (100 / 33),              # °N -> °C
     }
 
     print(f"{valor:.2f} {origem} equivale a {resultados[opcao]:.2f} {destinos[opcao]}")
