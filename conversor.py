@@ -8,6 +8,8 @@ print("7 - Celsius para Rømer")
 print("8 - Rømer para Celsius")
 print("9 - Celsius para Newton")
 print("10 - Newton para Celsius")
+print("11 - Celsius para Delisle")
+print("12 - Delisle para Celsius")
 
 # Unidade de entrada e de saída para cada opção
 origens = {
@@ -21,6 +23,8 @@ origens = {
     "8": "°Rø",
     "9": "°C",
     "10": "°N",
+    "11": "°C",
+    "12": "°De",
 }
 destinos = {
     "1": "°C",
@@ -33,9 +37,11 @@ destinos = {
     "8": "°C",
     "9": "°N",
     "10": "°C",
+    "11": "°De",
+    "12": "°C",
 }
 
-opcao = input("Digite de 1 a 10: ").strip()
+opcao = input("Digite de 1 a 12: ").strip()
 
 try:
     # Se digitar algo que não existe no menu, cai no except
@@ -59,6 +65,8 @@ else:
         "8": ((valor - 7.5) * 40) / 21,        # °Rø -> °C
         "9": valor * 0.33,                     # °C -> °N
         "10": valor * (100 / 33),              # °N -> °C
+        "11": (100 - valor) * 1.5,             # °C -> °De
+        "12": 100 - (valor * 2 / 3),           # °De -> °C
     }
 
     print(f"{valor:.2f} {origem} equivale a {resultados[opcao]:.2f} {destinos[opcao]}")
